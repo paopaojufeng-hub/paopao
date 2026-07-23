@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "抖店自动切换讲解",
+  "version": "1.0.0",
+  "description": "每60秒取消当前商品讲解，1秒后重新讲解；后台运行，不占用鼠标。",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://*.douyinec.com/*", "https://*.jinritemai.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://*.douyinec.com/*", "https://*.jinritemai.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
